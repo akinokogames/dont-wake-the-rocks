@@ -1,0 +1,55 @@
+// Everything that differs between YouTube Playables, plain web and Android lives here.
+type YtGame = {
+  IN_PLAYABLES_ENV: boolean;
+  game: { firstFrameReady(): void; gameReady(): void; loadData(): Promise<string>; saveData(d: string): Promise<void> };
+  system: {
+    isAudioEnabled(): boolean;
+    onAudioEnabledChange(cb: (on: boolean) => void): void;
+    onPause(cb: () => void): void;
+    onResume(cb: () => void): void;
+  };
+  engagement: { sendScore(s: { value: number }): Promise<void> };
+};
+const sdk = (globalThis as { ytgame?: YtGame }).ytgame;
+const yt = sdk?.IN_PLAYABLES_ENV ? sdk : undefined;
+export const inPlayables = !!yt;
+
+export type Save = {
+  best: number; bestNight: number; saved: number; lamp: number;
+  music: boolean; sfx: boolean; seen: string[];
+};
+const KEY = 'dont-wake-the-rocks';
+export const save: Save = { best: 0, bestNight: 0, saved: 0, lamp: 0, music: true, sfx: true, seen: [] };
+let loaded = false;
+
+export async function loadSave() {
+  try {
+    const raw = yt ? await yt.game.loadData() : localStorage.getItem(KEY);
+    const d = raw ? JSON.parse(raw) : {};
+    for (const k of ['best', 'bestNight', 'saved', 'lamp'] as const)
+      if (Number.isFinite(d[k]) && d[k] >= 0) save[k] = Math.floor(d[k]);
+    for (const k of ['music', 'sfx'] as const) if (typeof d[k] === 'boolean') save[k] = d[k];
+    if (Array.isArray(d.seen)) save.seen = d.seen.filter((x: unknown) => typeof x === 'string');
+    loaded = true;
+  } catch {
+    // On YouTube a failed load must not be followed by a save that wipes cloud progress.
+    loaded = !yt;
+  }
+}
+export function storeSave() {
+  if (!loaded) return;
+  const raw = JSON.stringify(save);
+  try {
+    if (yt) yt.game.saveData(raw).catch(() => {});
+    else localStorage.setItem(KEY, raw);
+  } catch { /* storage blocked: the game still works for this session */ }
+}
+export const sendScore = (value: number) => { yt?.engagement.sendScore({ value }).catch(() => {}); };
+export const firstFrameReady = () => yt?.game.firstFrameReady();
+export const gameReady = () => yt?.game.gameReady();
+export const hostAudioOn = () => yt ? yt.system.isAudioEnabled() : true;
+export function onHost(h: { pause(): void; resume(): void; audio(on: boolean): void }) {
+  yt?.system.onPause(h.pause);
+  yt?.system.onResume(h.resume);
+  yt?.system.onAudioEnabledChange(h.audio);
+}

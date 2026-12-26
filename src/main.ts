@@ -1,0 +1,22 @@
+import * as Phaser from 'phaser';
+import '@fontsource-variable/fredoka/index.css';
+import './style.css';
+import { GameScene } from './scene.ts';
+import { firstFrameReady, loadSave } from './platform.ts';
+
+const parent = document.getElementById('game')!;
+// Draw at the screen's real pixel density (capped at 2x) so phones stay sharp.
+const dpr = Math.min(2, window.devicePixelRatio || 1);
+const size = () => [Math.max(1, Math.round(parent.clientWidth * dpr)), Math.max(1, Math.round(parent.clientHeight * dpr))] as const;
+
+firstFrameReady();
+await Promise.all([loadSave(), document.fonts.load('700 30px "Fredoka Variable"').catch(() => [])]);
+const [width, height] = size();
+const game = new Phaser.Game({
+  type: Phaser.AUTO, parent, backgroundColor: '#082736', banner: false,
+  scale: { mode: Phaser.Scale.NONE, width, height, zoom: 1 / dpr },
+  audio: { noAudio: true },
+  scene: GameScene,
+});
+new ResizeObserver(() => { const [w, h] = size(); if (game.isBooted) game.scale.resize(w, h); }).observe(parent);
+if (import.meta.env.DEV) Object.assign(window, { game });

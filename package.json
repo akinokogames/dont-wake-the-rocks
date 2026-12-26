@@ -1,0 +1,23 @@
+{
+  "name": "lighthouse",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "build:youtube": "tsc --noEmit && vite build --mode youtube",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "preview:single": "vite preview --outDir dist-single --port 4173 --strictPort",
+    "balance": "node tools/balance.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^6.0.0",
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
+  }
+}

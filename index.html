@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Don't Wake the Rocks</title>
+<meta name="claude:search" content="A one-finger arcade game set at night. Aim a lighthouse beam to steer ships into harbor, but light a rock for too long and the sleeping monster wakes and hunts. Survive nights, choose upgrades, beat your best score.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<div id="game"></div>
+<div id="ui">
+  <div id="hud" hidden>
+    <div><span id="score">0</span><span id="mult"></span></div>
+    <div class="mid"><div id="night"></div><div id="left"></div></div>
+    <div class="end"><div id="lives" role="img"></div><button id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <section class="screen" id="title" hidden>
+    <div class="group"><h1>Don't Wake<br>the Rocks</h1><p id="best"></p></div>
+    <div class="group">
+      <button class="big main" id="playBtn">Light the lamp</button>
+      <div class="row" id="lamps"></div>
+      <p id="lampNote"></p>
+      <div class="row"><button class="small" data-toggle="music"></button><button class="small" data-toggle="sfx"></button></div>
+    </div>
+  </section>
+  <section class="screen" id="upgrade" hidden><h2 id="cleared"></h2><p id="bonus"></p><div id="cards"></div></section>
+  <section class="screen" id="pause" hidden>
+    <h2>Paused</h2>
+    <button class="big main" id="resumeBtn">Keep going</button>
+    <div class="row"><button class="small" data-toggle="music"></button><button class="small" data-toggle="sfx"></button></div>
+    <button class="small" id="quitBtn">End this run</button>
+  </section>
+  <section class="screen" id="over" hidden>
+    <h2>Lights out</h2><div id="final"></div><p id="record"></p><p id="stats"></p><p id="unlock"></p>
+    <button class="big main" id="againBtn">Try again</button>
+    <button class="small" id="menuBtn">Title screen</button>
+  </section>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
