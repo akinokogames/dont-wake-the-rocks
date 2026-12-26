@@ -151,7 +151,7 @@ export function makeTextures(scene: Phaser.Scene) {
     tex(`mon-${k}-wake`, 150, 130, c => draw(c, true));
   }
   radial('glow', 128, [[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,255,255,.45)'], [1, 'rgba(255,255,255,0)']]);
-  radial('sea', 512, [[0, '#1d6f78'], [0.35, '#12505f'], [0.7, '#0b3547'], [1, '#082736']]);
+  radial('sea', 160, [[0, '#1d6f78'], [0.35, '#12505f'], [0.7, '#0b3547'], [1, '#082736']]);
   tex('fog', 400, 260, c => {
     for (const [x, y, r] of [[-90, 20, 90], [0, -20, 115], [95, 15, 90], [-40, 40, 80], [50, 45, 80]]) {
       const g = c.createRadialGradient(x, y, 0, x, y, r);

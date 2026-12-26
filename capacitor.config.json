@@ -1,0 +1,7 @@
+{
+  "appId": "com.akinokogames.dontwaketherocks",
+  "appName": "Don't Wake the Rocks",
+  "webDir": "dist-android",
+  "backgroundColor": "#082736",
+  "plugins": { "SystemBars": { "hidden": true, "initialViewportFitValueHint": "cover" } }
+}

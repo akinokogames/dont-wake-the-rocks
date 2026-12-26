@@ -3,7 +3,7 @@ import { Sim, type GameEvent, type Monster, type Ship } from './sim.ts';
 import { LAMPS, SS, makeTextures } from './art.ts';
 import { sound } from './audio.ts';
 import { ui } from './ui.ts';
-import { save, storeSave, sendScore, gameReady, inPlayables, onHost } from './platform.ts';
+import { save, storeSave, sendScore, gameReady, inPlayables, onBack, onHost } from './platform.ts';
 
 const PX = 1 / SS, SHIP_PX = PX * 1.25;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,12 +82,23 @@ export class GameScene extends Phaser.Scene {
       resume: () => { this.hostPaused = false; this.game.loop.wake(); sound.resume(); },
       audio: on => sound.setHost(on),
     });
+    void onBack(() => {
+      if (this.mode === 'title') return false;
+      if (this.mode === 'play') this.pause();
+      else if (this.mode === 'pause') this.unpause();
+      else if (this.mode === 'over') this.toTitle();
+      return true;
+    });
     if (!inPlayables) {
       this.game.events.on(Phaser.Core.Events.HIDDEN, () => { if (this.mode === 'play') this.pause(); sound.suspend(); });
       this.game.events.on(Phaser.Core.Events.VISIBLE, () => sound.resume());
     }
     this.toTitle();
-    gameReady();
+    // Remove the loading screen only once the first real frame is on screen.
+    this.game.events.once(Phaser.Core.Events.POST_RENDER, () => {
+      document.getElementById('loading')?.remove();
+      gameReady();
+    });
   }
 
   // --- flow ---------------------------------------------------------------

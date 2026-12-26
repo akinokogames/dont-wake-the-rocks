@@ -48,6 +48,12 @@ export const sendScore = (value: number) => { yt?.engagement.sendScore({ value }
 export const firstFrameReady = () => yt?.game.firstFrameReady();
 export const gameReady = () => yt?.game.gameReady();
 export const hostAudioOn = () => yt ? yt.system.isAudioEnabled() : true;
+/** Android's Back button. handler returns false when there is nothing left to go back to. */
+export async function onBack(handler: () => boolean) {
+  if (import.meta.env.MODE !== 'android') return;
+  const { App } = await import('@capacitor/app');
+  await App.addListener('backButton', () => { if (!handler()) void App.exitApp(); });
+}
 export function onHost(h: { pause(): void; resume(): void; audio(on: boolean): void }) {
   yt?.system.onPause(h.pause);
   yt?.system.onResume(h.resume);

@@ -11,6 +11,8 @@ const size = () => [Math.max(1, Math.round(parent.clientWidth * dpr)), Math.max(
 
 firstFrameReady();
 await Promise.all([loadSave(), document.fonts.load('700 30px "Fredoka Variable"').catch(() => [])]);
+// Let the loading screen appear before the heavy work of drawing sprites starts.
+await new Promise(r => requestAnimationFrame(() => setTimeout(r)));
 const [width, height] = size();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent, backgroundColor: '#082736', banner: false,

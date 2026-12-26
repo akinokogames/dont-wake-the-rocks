@@ -4,6 +4,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#082736;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #game{position:fixed;inset:0;touch-action:none}
 #game canvas{display:block}
+#loading{position:fixed;inset:0;z-index:1;background:#0b3547;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:max(6vh,24px) 20px}
 #ui{position:fixed;inset:0;pointer-events:none;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 #hud{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-weight:600;text-shadow:0 2px 0 var(--ink)}
 #hud>div{flex:1}

@@ -7,6 +7,8 @@ One-finger arcade game. Aim the lighthouse beam to steer ships home; light a roc
 - `npm run dev`: play locally at http://localhost:5173
 - `npm run build`: web version in `dist/`
 - `npm run build:youtube`: YouTube Playables version in `dist-youtube/` (loads the Playables SDK)
+- `npm run build:android`: copies the game into the Android project in `android/`
+- `sh tools/make-art.sh`: redraws the app icon and store graphics
 - `npm run build:single`: one self-contained HTML file in `dist-single/`
 - `npm run balance`: simulated players, to check difficulty after changing rules
 

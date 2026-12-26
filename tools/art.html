@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Draws the app icon and store graphics from the game's own sprites. Used by tools/make-art.sh.
+import '@fontsource-variable/fredoka/index.css';
+import { makeTextures } from '/src/art.ts';
+const q = new URLSearchParams(location.search), kind = q.get('kind');
+const W = +q.get('w'), H = +q.get('h');
+const t = {}; makeTextures({ textures: { addCanvas: (k, el) => { t[k] = el; } } });
+const c = document.getElementById('c').getContext('2d');
+c.canvas.width = W; c.canvas.height = H; c.imageSmoothingQuality = 'high';
+const put = (k, x, y, s, a = 1) => { const i = t[k]; c.globalAlpha = a; c.drawImage(i, x - i.width * s / 4, y - i.height * s / 4, i.width * s / 2, i.height * s / 2); c.globalAlpha = 1; };
+const tinted = (k, col) => { const i = t[k], o = document.createElement('canvas'); o.width = i.width; o.height = i.height; const x = o.getContext('2d'); x.drawImage(i, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, o.width, o.height); t[k + 'T'] = o; };
+tinted('beam', '#ffd58f'); tinted('glow', '#ffd58f');
+const sea = () => { const g = c.createRadialGradient(W * .5, H * .5, 0, W * .5, H * .5, Math.hypot(W, H) * .55); g.addColorStop(0, '#2a8b92'); g.addColorStop(1, '#0b3a4c'); c.fillStyle = g; c.fillRect(0, 0, W, H); };
+const beam = (x, y, rot, len, wide, a = 1) => { const i = t.beamT; c.save(); c.translate(x, y); c.rotate(rot); c.globalAlpha = a; c.drawImage(i, 0, -wide / 2, len, wide); c.restore(); };
+// Lighthouse with a sleeping rock in front; u is the size of one game unit.
+const scene = (x, y, u) => {
+  beam(x, y - 42 * u, -0.5, 230 * u, 120 * u); put('glowT', x, y - 42 * u, .5 * u, .9);
+  put('island', x, y + 24 * u, u); put('tower', x, y - 42 * u, u); put('mon-grump-sleep', x + 38 * u, y + 40 * u, .8 * u);
+};
+await document.fonts.load('700 60px "Fredoka Variable"');
+if (kind === 'fg') scene(W * .47, H * .52, W / 330);          // adaptive icon: art stays in the safe middle
+if (kind === 'icon') { sea(); scene(W * .47, H * .52, W / 215); }
+if (kind === 'feature') {
+  sea(); for (let i = 0; i < 26; i++) put('wave', (i * 197) % W, 20 + (i * 83) % H, 1, .22);
+  const x = 770, y = 285; beam(x, y - 92, Math.PI + .12, 900, 330, .8); put('glowT', x, y - 92, 1.1, .9);
+  put('island', x, y + 52, 2.1); put('tower', x, y - 92, 2.1);
+  put('mon-oldone-sleep', 925, 420, 1.5); put('mon-grump-sleep', 600, 425, 1.4); put('ship-fishing', 575, 160, 1.6);
+  c.font = '700 84px "Fredoka Variable"'; c.lineJoin = 'round'; c.textBaseline = 'middle';
+  for (const [s, yy] of [["Don't Wake", 215], ['the Rocks', 300]]) { c.lineWidth = 18; c.strokeStyle = '#10202b'; c.strokeText(s, 52, yy + 5); c.fillStyle = '#fff6df'; c.fillText(s, 52, yy); }
+}
+document.title = 'ready';
+</script>

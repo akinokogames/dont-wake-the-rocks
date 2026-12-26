@@ -26,6 +26,7 @@ const single = {
   },
 };
 export default defineConfig(({ mode }) => ({
+  publicDir: mode === 'production' ? 'public' : false, // web pages only, not inside the app or YouTube build
   base: './', // relative paths are required by YouTube Playables
   plugins: mode === 'youtube' ? [youtube] : mode === 'single' ? [single] : [],
   build: {

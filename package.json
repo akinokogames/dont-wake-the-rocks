@@ -8,15 +8,20 @@
     "check": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "build:youtube": "tsc --noEmit && vite build --mode youtube",
+    "build:android": "tsc --noEmit && vite build --mode android && cap sync android",
     "build:single": "tsc --noEmit && vite build --mode single",
     "preview:single": "vite preview --outDir dist-single --port 4173 --strictPort",
     "balance": "node tools/balance.ts"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
     "@fontsource-variable/fredoka": "^6.0.0",
     "phaser": "^4.3.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "typescript": "^6.0.3",
     "vite": "^8.4.6"
   }
