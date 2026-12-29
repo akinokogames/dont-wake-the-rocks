@@ -13,7 +13,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#082736;overscroll-beh
 #night{font-size:22px;line-height:1.1}#left{font-size:16px;font-weight:500}
 #lives{display:flex;gap:3px}#lives svg{width:24px;height:24px;fill:var(--red);stroke:var(--cream);stroke-width:1.6}
 button{font:inherit;color:inherit;cursor:pointer;pointer-events:auto;border:0;touch-action:manipulation}
-button:focus-visible{outline:4px solid #ffd35c;outline-offset:3px}
+#privacy{color:inherit;font-size:15px;padding:12px 16px;margin:-6px 0;pointer-events:auto}
+button:focus-visible,#privacy:focus-visible{outline:4px solid #ffd35c;outline-offset:3px}
 #pauseBtn{width:48px;height:48px;border-radius:14px;background:var(--ink);display:grid;place-items:center}
 #pauseBtn svg{width:22px;fill:var(--cream)}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;pointer-events:auto;overflow-y:auto}
